@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import FirebaseFirestore
 
 struct Attachment: Codable {
     let type: String // "photo", "video", "document"
@@ -14,14 +13,14 @@ struct Attachment: Codable {
 }
 
 struct ReportViolence: Identifiable, Codable {
-    let id = UUID().uuidString // Unique ID for Firebase
+    private(set) var id = UUID().uuidString
     var anonymous: Bool
     var name: String
     var surname: String
     var email: String
     var mobilePhoneNumber: String
-    var reportedPersonName: String = "" // Add this
-    var relationship: String = ""      // Add t
+    var reportedPersonName: String = ""
+    var relationship: String = ""
     var frequency: String? = nil
     var numberOfRepetitionOfViolence: String // "once", "severalTime", "often"
     var publishedTimestamp: TimeInterval

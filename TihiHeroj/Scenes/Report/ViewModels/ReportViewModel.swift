@@ -17,24 +17,15 @@ class ReportViewModel: ObservableObject {
     }
     
     func isReport1FormValid(selection: Bool, firstName: String, lastName: String, email: String, phoneNumber: String) -> Bool {
-        if selection {
-            return true
-        } else {
-            return !firstName.isEmpty &&
-                   !lastName.isEmpty &&
-                   !email.isEmpty &&
-                   !phoneNumber.isEmpty
-        }
+        selection || ReporterContact(first: firstName, last: lastName, email: email,
+                                     phone: phoneNumber).isIdentified
     }
-    
+
     func saveReport1Data(selection: Bool, firstName: String, lastName: String, email: String, phoneNumber: String) {
-        report.anonymous = selection
-        report.name = firstName.isEmpty ? "" : firstName
-        report.surname = lastName.isEmpty ? "" : lastName
-        report.email = email.isEmpty ? "" : email
-        report.mobilePhoneNumber = formatPhoneNumber(phoneNumber.isEmpty ? "" : phoneNumber)
+        let contact = ReporterContact(first: firstName, last: lastName, email: email, phone: phoneNumber)
+        report.setReporter(anonymous: selection, contact: contact)
     }
-    
+
     func isReport2FormValid(personName: String, relationship: String, frequency: String?) -> Bool {
         return !personName.isEmpty && !relationship.isEmpty && frequency != nil
     }
@@ -43,15 +34,5 @@ class ReportViewModel: ObservableObject {
         report.reportedPersonName = personName
         report.relationship = relationship
         report.frequency = frequency
-    }
-    
-    public func formatPhoneNumber(_ number: String) -> String {
-        var cleanedNumber = number.replacingOccurrences(of: "[^0-9]", with: "", options: .regularExpression)
-        if cleanedNumber.hasPrefix("0") && cleanedNumber.count > 1 {
-            cleanedNumber = "+381" + String(cleanedNumber.dropFirst())
-        } else if !cleanedNumber.hasPrefix("+381") && cleanedNumber.count == 9 {
-            cleanedNumber = "+381" + cleanedNumber
-        }
-        return cleanedNumber
     }
 }

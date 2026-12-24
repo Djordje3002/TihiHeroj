@@ -7,14 +7,14 @@
 ![Swift](https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?logo=firebase&logoColor=111827)
 ![Languages](https://img.shields.io/badge/localization-English%20%7C%20Serbian-8B5A8C)
-![Status](https://img.shields.io/badge/status-source%20snapshot-6B7280)
+[![iOS verification](https://github.com/Djordje3002/TihiHeroj/actions/workflows/ios.yml/badge.svg)](https://github.com/Djordje3002/TihiHeroj/actions/workflows/ios.yml)
 
 <img src="FigmaTihiHeroj-1.png" alt="TihiHeroj report-flow designs showing the introduction and first guided reporting step" width="100%">
 
 </div>
 
 > [!IMPORTANT]
-> This repository is a **portfolio and source snapshot**, not a monitored reporting service or a clone-and-run production app. It does not include the original Xcode project, Firebase configuration and rules, several reusable UI components, the Firestore service layer, or all referenced font assets. If someone may be in immediate danger, contact the appropriate local emergency service instead of relying on this prototype.
+> The **offline Xcode demo** uses fictional data. The original course app is a partial snapshot. Neither connects to a monitored reporting service. If someone may be in immediate danger, contact the appropriate local emergency service instead of relying on this prototype.
 
 ## Product idea
 
@@ -22,7 +22,19 @@ TihiHeroj explores how a mobile experience can make a difficult reporting proces
 
 The prototype was developed during a SwiftyLabs course in collaboration with the City of Vranje and KZM Vranje (Office for Young People).
 
-## What the snapshot demonstrates
+## Run the offline example
+
+Open [TihiHerojDemo.xcodeproj](TihiHerojDemo.xcodeproj) in Xcode 16 or later and run the **TihiHerojDemo** scheme on an iOS 16+ simulator. No packages or credentials are required. The demo accepts only fictional choices. It cannot send a report or reach a support service.
+
+1. Turn off **Stay anonymous**, allow email follow-up and continue to review.
+2. Go back twice and restore anonymity. Review again. Contact should read **None** and follow-up should read **Off**.
+3. Finish to reset the example and create a fresh report ID.
+
+The [three-step demo](Demo/DemoApp.swift) and the original questionnaire use the same [contact rules](TihiHeroj/Models/ReporterContact.swift). Identification requires a name and at least one valid contact channel. Switching to anonymous mode clears both sets of contact fields and prevents follow-up. This rule covers structured fields only. Free text and attachments in a real system would require separate review.
+
+Run `./scripts/verify.sh` for the Swift model checks, including a JSON round trip. CI also builds the simulator app and the [UI test bundle](Tests/FlowUITests.swift). Press **⌘U** on an English-language simulator to exercise the full example, including the back navigation and reset. The original design and longer course implementation are preserved separately below.
+
+## What the original snapshot demonstrates
 
 | Area | Included in this repository |
 | --- | --- |
@@ -62,7 +74,7 @@ The complete prototype flow is available in the [Vimeo demo](https://vimeo.com/1
 
 ## Implementation snapshot
 
-The repository contains approximately **2,300 lines across 32 Swift files**, together with the original image sets and localization resources.
+The original course sources in `TihiHeroj/` include image sets and localization resources. The demo compiles only the two shared model files from this folder.
 
 - **UI:** SwiftUI navigation, forms, reusable cards, custom pickers, onboarding, and settings
 - **State:** <code>ObservableObject</code> report state shared across the questionnaire
@@ -72,9 +84,9 @@ The repository contains approximately **2,300 lines across 32 Swift files**, tog
 
 ### What is intentionally missing
 
-The checked-in files are not sufficient for a successful Xcode build on their own:
+Rebuilding the complete original course app would still require additional files. The offline target has no dependency on these components.
 
-- no Xcode project or package-resolution metadata
+- no original full-app Xcode project or package-resolution metadata
 - no <code>GoogleService-Info.plist</code> or Firestore security rules
 - no <code>FireStoreManager</code> implementation
 - several shared views referenced by the report screens are absent
